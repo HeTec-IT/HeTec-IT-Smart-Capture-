@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="auto">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Nur eigene Adresse. Keine externen Skripte, Schriften, Analyse- oder OCR-Dienste. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self' blob: data:; font-src 'self'; connect-src 'self' blob: data:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#f3f3f3" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#202020" media="(prefers-color-scheme: dark)">
+  <title>HeTec Smart Capture</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/icons/icon-192.png">
+  <link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+  <header class="bar">
+    <div class="brand">
+      <span class="mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="32" height="32"><rect width="32" height="32" rx="8" fill="currentColor"/><path d="M9 11.5V9.5A1.5 1.5 0 0 1 10.5 8h2M19.5 8h2A1.5 1.5 0 0 1 23 9.5v2M23 20.5v2a1.5 1.5 0 0 1-1.5 1.5h-2M12.5 24h-2A1.5 1.5 0 0 1 9 22.5v-2" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/><rect x="12.5" y="12.5" width="7" height="7" rx="1.2" fill="#fff"/></svg>
+      </span>
+      <div>
+        <h1>HeTec Smart Capture</h1>
+        <p class="sub">o2-Angebote direkt in Pencil Selling übertragen.</p>
+      </div>
+    </div>
+    <div class="bar-right">
+      <span id="engine" class="pill" role="status">Texterkennung wird geladen …</span>
+      <button id="btn-theme" class="icon-btn" type="button" aria-label="Darstellung: automatisch" title="Darstellung: automatisch">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18V3z" fill="currentColor"/><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="app">
+    <!-- Startansicht -->
+    <section id="view-start" class="view" aria-labelledby="start-title">
+      <div id="drop" class="drop" tabindex="0" aria-describedby="start-hint">
+        <svg class="drop-ico" viewBox="0 0 48 48" width="56" height="56" aria-hidden="true">
+          <rect x="6" y="9" width="36" height="26" rx="3" fill="none" stroke="currentColor" stroke-width="2.4"/>
+          <path d="M18 41h12M24 35v6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M15 17v-3h3M30 14h3v3M33 27v3h-3M18 30h-3v-3" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <h2 id="start-title">Screenshot einfügen</h2>
+        <p class="kbd-line">Drücken Sie <kbd>STRG</kbd> + <kbd>V</kbd></p>
+        <p id="start-hint" class="hint">Erstellen Sie mit <kbd>Windows</kbd> + <kbd>Shift</kbd> + <kbd>S</kbd> einen Screenshot Ihres Angebotsvorschlags.</p>
+        <button id="btn-clip" class="btn subtle" type="button" hidden>Aus Zwischenablage einfügen</button>
+      </div>
+      <div class="status-line"><span id="status-dot" class="dot"></span><span id="status-text">Bereit zur Erfassung</span></div>
+      <div id="start-msg" class="msg" role="alert" hidden></div>
+    </section>
+
+    <!-- Verarbeitung -->
+    <section id="view-busy" class="view" hidden aria-live="polite">
+      <div class="card busy-card">
+        <img id="busy-thumb" class="busy-thumb" alt="Eingefügter Screenshot">
+        <div class="busy-main">
+          <h2 id="busy-title">Screenshot wird verarbeitet</h2>
+          <ol id="steps" class="steps">
+            <li data-step="take">Screenshot übernommen</li>
+            <li data-step="ocr">Angebot wird erkannt</li>
+            <li data-step="parse">Tarifdaten werden analysiert</li>
+            <li data-step="check">Preise werden überprüft</li>
+            <li data-step="qr">QR-Code wird erstellt</li>
+          </ol>
+          <p id="busy-note" class="note" hidden></p>
+          <button id="btn-cancel" class="btn" type="button">Abbrechen</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ergebnis -->
+    <section id="view-result" class="view" hidden>
+      <div class="result-grid">
+        <div class="col-left">
+          <div id="result-banner" class="banner" role="status"></div>
+
+          <div class="card">
+            <div class="card-h"><h3>Seiten <span id="page-count" class="count"></span></h3><span class="muted small">Weitere Seite: <kbd>STRG</kbd> + <kbd>V</kbd></span></div>
+            <ul id="pages" class="pages" aria-label="Erfasste Seiten"></ul>
+          </div>
+
+          <div id="totals" class="totals">
+            <div class="tile"><span class="lbl">Monatliche Gesamtkosten</span><span id="t-monat" class="val accent">–</span></div>
+            <div class="tile"><span class="lbl">Einmalige Gesamtkosten</span><span id="t-einmal" class="val">–</span></div>
+          </div>
+
+          <div class="card">
+            <div class="card-h"><h3>Erkannte Produkte <span id="prod-count" class="count"></span></h3></div>
+            <ul id="products" class="products"></ul>
+          </div>
+
+          <div id="warn-card" class="card warn-card" hidden>
+            <div class="card-h"><h3>Hinweise zur Erkennung</h3></div>
+            <ul id="warnings" class="warnings"></ul>
+          </div>
+        </div>
+
+        <div class="col-right">
+          <div id="qr-card" class="qr-card">
+            <div id="qr-wrap" class="qr-wrap">
+              <canvas id="qr" aria-label="QR-Code mit den Angebotsdaten" role="img"></canvas>
+              <div id="qr-cover" class="qr-cover" hidden>
+                <p id="qr-cover-text">QR-Code abgelaufen</p>
+                <button id="btn-renew-cover" class="btn accent" type="button">QR-Code erneuern</button>
+              </div>
+            </div>
+            <div class="qr-meta">
+              <span id="qr-part" class="pill" hidden></span>
+              <span id="qr-timer" class="timer" aria-live="off"></span>
+            </div>
+            <div class="qr-progress"><span id="qr-bar"></span></div>
+            <p class="qr-hint"><strong>Mit Pencil Selling scannen</strong><br><span class="muted">Smart Scan → „Smart Capture – QR-Code scannen“</span></p>
+          </div>
+          <div id="invalid-card" class="invalid-card" hidden role="alert">
+            <svg viewBox="0 0 24 24" width="40" height="40" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v6M12 16.5v.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            <p id="invalid-text">Kein gültiger o2-Angebotsvorschlag erkannt. Bitte erfassen Sie ausschließlich den Angebotsbereich.</p>
+          </div>
+          <div class="actions">
+            <button id="btn-add" class="btn" type="button">Weitere Seite hinzufügen</button>
+            <button id="btn-review" class="btn" type="button">Daten überprüfen</button>
+            <button id="btn-renew" class="btn" type="button">QR-Code erneuern</button>
+            <button id="btn-new" class="btn accent" type="button">Neues Angebot</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="dlg-review" aria-labelledby="review-title">
+    <form method="dialog" class="dlg">
+      <div class="dlg-h"><h2 id="review-title">Angebotsdaten überprüfen</h2><button class="icon-btn" value="close" aria-label="Schließen">✕</button></div>
+      <div id="review-body" class="dlg-body"></div>
+      <div class="dlg-f"><span class="muted small">Korrekturen erfolgen nach dem Scan in Pencil Selling.</span><button class="btn accent" value="close">Schließen</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="dlg-add" aria-labelledby="add-title">
+    <form method="dialog" class="dlg small-dlg">
+      <div class="dlg-h"><h2 id="add-title">Weitere Seite hinzufügen</h2><button class="icon-btn" value="close" aria-label="Schließen">✕</button></div>
+      <div class="dlg-body">
+        <ol class="howto">
+          <li>Im virtuellen Arbeitsplatz zur nächsten Seite des Vorschlags blättern.</li>
+          <li><kbd>Windows</kbd> + <kbd>Shift</kbd> + <kbd>S</kbd> drücken und den Angebotsbereich markieren.</li>
+          <li>Hierher wechseln und <kbd>STRG</kbd> + <kbd>V</kbd> drücken.</li>
+        </ol>
+      </div>
+      <div class="dlg-f"><button class="btn accent" value="close">Verstanden</button></div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <footer class="foot"><span>Verarbeitung ausschließlich lokal in diesem Browser · keine Speicherung · keine Übertragung von Bildern</span><span id="ver"></span></footer>
+
+  <script src="src/config.js"></script>
+  <script src="src/hsc-protocol.js"></script>
+  <script src="lib/smart-scan/parser.js"></script>
+  <script src="src/offer-builder.js"></script>
+  <script src="src/ocr-engine.js"></script>
+  <script src="vendor/qrcode/qrcode.js"></script>
+  <script src="src/qr-view.js"></script>
+  <script src="src/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,38 @@
+name: CI – HeTec Smart Capture
+# Tests bei jedem Push und Pull Request. Kein Python, keine externen Dienste, nur synthetische Testangebote.
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Abhängigkeiten (nur Testwerkzeuge)
+        run: npm ci --no-audit --no-fund
+      - name: Logik, Protokoll, statische Prüfungen
+        run: npm test
+      - name: Build (dist/)
+        run: npm run build && git diff --exit-code sw.js || (echo "sw.js veraltet – npm run build ausführen und committen" && exit 1)
+      - name: Browser (Chromium)
+        run: npx playwright install --with-deps chromium
+      - name: Ende-zu-Ende (echte OCR, QR, Mehrseiten, Offline)
+        env:
+          HSC_REQUIRE_BROWSER: '1'
+        run: npm run test:e2e
+      - name: Messwerte
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: timings
+          path: tests/.out/
+          if-no-files-found: ignore
