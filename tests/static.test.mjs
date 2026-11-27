@@ -57,7 +57,7 @@ test('übernommene Bausteine unverändert (vendor/manifest.json)', () => {
 test('Startansicht enthält die vorgegebenen Texte', () => {
   const h = read('index.html');
   for (const t of ['HeTec Smart Capture', 'o2-Angebote direkt in Pencil Selling übertragen.', 'Screenshot einfügen', 'Drücken Sie <kbd>STRG</kbd> + <kbd>V</kbd>', 'Bereit zur Erfassung',
-    'Weitere Seite hinzufügen', 'Daten überprüfen', 'QR-Code erneuern', 'Neues Angebot', 'Mit Pencil Selling scannen']) assert.ok(h.includes(t), t);
+    'Screenshot erstellen', 'Weitere Seite hinzufügen', 'Daten überprüfen', 'QR-Code erneuern', 'Neues Angebot', 'Mit Pencil Selling scannen']) assert.ok(h.includes(t), t);
   for (const t of ['Screenshot übernommen', 'Angebot wird erkannt', 'Tarifdaten werden analysiert', 'Preise werden überprüft', 'QR-Code wird erstellt']) assert.ok(h.includes(t), t);
   assert.ok(read('src/offer-builder.js').includes('Kein gültiger o2-Angebotsvorschlag erkannt. Bitte erfassen Sie ausschließlich den Angebotsbereich.'));
 });

@@ -70,6 +70,9 @@ main { flex: 1; width: 100%; max-width: 1280px; margin: 0 auto; padding: 4px 28p
 .kbd-line { margin: 0; font-size: 18px; color: var(--text); }
 .kbd-line kbd { font-size: 16px; padding: 3px 10px; }
 .hint { margin: 6px 0 0; color: var(--text-2); max-width: 520px; }
+.snip-row { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 14px; }
+.snip-row.left { justify-content: flex-start; margin-top: 16px; }
+.snip-hint { margin: 4px 0 0; color: var(--accent); font-weight: 600; }
 .status-line { margin: 18px auto 0; display: flex; justify-content: center; align-items: center; gap: 8px; color: var(--text-2); font-weight: 600; }
 .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--text-3); }
 .dot.ok { background: var(--ok); } .dot.busy { background: var(--accent); } .dot.err { background: var(--err); }

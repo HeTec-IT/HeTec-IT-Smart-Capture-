@@ -4,7 +4,7 @@
  * Screenshots, OCR-Ergebnisse und Angebotsdaten werden NIE gespeichert – Anfragen außerhalb der Liste gehen am Cache vorbei.
  * VERSION = Inhalts-Hash, gesetzt von scripts/build.mjs (npm run build) → neuer Cache bei jeder Änderung. Ein Test prüft, dass er aktuell ist.
  */
-const VERSION = '1.0.0-9403c0f4e72e';
+const VERSION = '1.0.0-c62db6b9b5de';
 const CACHE = 'hsc-' + VERSION;
 const FILES = [
   './', 'index.html', 'manifest.webmanifest', 'assets/app.css', 'assets/icons/favicon.svg', 'assets/icons/icon-192.png', 'assets/icons/icon-512.png',

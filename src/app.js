@@ -95,6 +95,21 @@
     });
   }
 
+  // Snipping Tool per Windows-Link starten (statt Windows + Shift + S). Das Bild landet in der Zwischenablage –
+  // die App liest sie NICHT selbst, der Mitarbeiter fügt mit STRG + V ein. Neuer Link (Snipping Tool ab 2025),
+  // mit Verzögerung der ältere Link (Zeit, um die Windows App nach vorne zu holen). Funktion hängt von Windows/IT-Richtlinie ab.
+  function startSnip(delay) {
+    var uri = delay > 0 ? 'ms-screenclip:?delayInSeconds=' + Math.min(30, Math.max(1, delay | 0)) : 'ms-screenclip://capture/image?rectangle&user-agent=HeTecSmartCapture';
+    var a = document.createElement('a'); a.href = uri; a.rel = 'noopener';
+    document.body.appendChild(a); a.click(); a.remove();
+    $('snip-hint').hidden = false;
+    toast(delay > 0 ? 'In ' + delay + ' Sekunden startet das Snipping Tool – jetzt die Windows App nach vorne holen.' : 'Angebotsbereich markieren, dann hier STRG + V drücken.');
+    var back = function () { window.removeEventListener('focus', back); var d = $('drop'); if (S.view === 'start') d.focus({ preventScroll: true }); };
+    window.addEventListener('focus', back);
+  }
+  ['btn-snip', 'btn-snip-delay'].forEach(function (id) { $(id).addEventListener('click', function (e) { startSnip(+e.currentTarget.getAttribute('data-delay')); }); });
+  document.querySelectorAll('#dlg-add [data-snip]').forEach(function (b) { b.addEventListener('click', function () { $('dlg-add').close(); startSnip(+b.getAttribute('data-snip')); }); });
+
   async function addImage(blob) {
     startMsg('');
     if (!blob || !blob.size) return;
@@ -384,6 +399,7 @@
     invalidateQr();
     var cv = $('qr'); cv.width = cv.height = 0;
     $('busy-thumb').removeAttribute('src');
+    $('snip-hint').hidden = true;
     startMsg('');
     show('start');
     $('drop').focus({ preventScroll: true });

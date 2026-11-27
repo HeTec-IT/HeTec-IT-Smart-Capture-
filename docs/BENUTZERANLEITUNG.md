@@ -3,7 +3,10 @@
 ## Am Shop-PC
 
 1. Im **virtuellen Arbeitsplatz** (Windows App) den o2-Angebotsvorschlag im Edge öffnen.
-2. **Windows + Shift + S** drücken und nur den **Angebotsbereich** markieren (Tabelle mit Produkten und Kosten).
+2. **Windows + Shift + S** drücken – oder in Smart Capture **„Screenshot erstellen“** klicken – und nur den
+   **Angebotsbereich** markieren (Tabelle mit Produkten und Kosten).
+   Liegt Smart Capture über der Windows App: **„mit 3 Sek. Verzögerung“** klicken und die Windows App nach vorne holen.
+   Der Button nutzt das Windows-Snipping-Tool (Edge fragt beim ersten Mal „Snipping Tool öffnen?“ → „Immer zulassen“).
 3. Zum **lokalen** Browser wechseln, **HeTec Smart Capture** öffnen (Lesezeichen) und **STRG + V** drücken.
 4. Nach wenigen Sekunden erscheint der **QR-Code** mit Countdown (gültig 2 Minuten).
 

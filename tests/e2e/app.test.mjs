@@ -246,3 +246,19 @@ test('Offline-Betrieb nach vollständigem Laden (Service Worker, nur statische D
   assert.ok(cached.every(u => !/^blob:|^data:/.test(u) && /\/(index\.html|manifest\.webmanifest|assets\/|src\/|lib\/|vendor\/)|\/$/.test(u)), 'nur App-Dateien: ' + cached.join(', '));
   await ctx.close();
 });
+
+test('Button „Screenshot erstellen“ startet das Snipping Tool per Windows-Link (ohne Zwischenablage zu lesen)', { timeout: 120000 }, async t => {
+  if (!browser) return t.skip('kein Browser verfügbar');
+  const ctx = await browser.newContext({ serviceWorkers: 'block' });
+  // Klicks auf Links mitschreiben statt das Protokoll wirklich zu öffnen (im Testbrowser gibt es kein Snipping Tool)
+  await ctx.addInitScript(() => { window.__links = []; const o = HTMLAnchorElement.prototype.click; HTMLAnchorElement.prototype.click = function () { if (/^ms-screenclip:/.test(this.href)) { window.__links.push(this.href); return; } return o.call(this); }; });
+  const page = await ctx.newPage();
+  await page.goto(srv.url);
+  await page.click('#btn-snip');
+  await page.click('#btn-snip-delay');
+  const links = await page.evaluate('window.__links');
+  assert.deepEqual(links, ['ms-screenclip://capture/image?rectangle&user-agent=HeTecSmartCapture', 'ms-screenclip:?delayInSeconds=3']);
+  assert.equal(await page.isVisible('#snip-hint'), true);
+  assert.equal((await state(page)).pages.length, 0, 'nichts eingefügt, Zwischenablage nicht gelesen');
+  await ctx.close();
+});

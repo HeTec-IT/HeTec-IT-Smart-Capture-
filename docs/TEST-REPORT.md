@@ -46,4 +46,5 @@ Auf Shop-PCs (ältere CPUs, Remote-Desktop-Last) ist mit dem 2–4-fachen zu rec
 | Google Pixel, weitere Android-Smartphones (BarcodeDetector) | **offen** |
 | Apple iPad / Safari (jsQR, Kamera-Freigabe in der installierten PWA) | **offen** |
 | QR-Erkennungszeit am Gerät (Ziel < 2 s) | **offen** |
+| Button „Screenshot erstellen“ (`ms-screenclip:`) auf Windows 10/11, Edge/Chrome, mit/ohne Verzögerung | **offen** – im Testbrowser nur der Aufruf geprüft |
 | GitHub-Pages-Auslieferung und Erreichbarkeit im HeTec-Netz | siehe Abschlussbericht |

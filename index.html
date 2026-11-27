@@ -46,7 +46,12 @@
         <h2 id="start-title">Screenshot einfügen</h2>
         <p class="kbd-line">Drücken Sie <kbd>STRG</kbd> + <kbd>V</kbd></p>
         <p id="start-hint" class="hint">Erstellen Sie mit <kbd>Windows</kbd> + <kbd>Shift</kbd> + <kbd>S</kbd> einen Screenshot Ihres Angebotsvorschlags.</p>
-        <button id="btn-clip" class="btn subtle" type="button" hidden>Aus Zwischenablage einfügen</button>
+        <div class="snip-row">
+          <button id="btn-snip" class="btn accent" type="button" data-delay="0">Screenshot erstellen</button>
+          <button id="btn-snip-delay" class="btn subtle" type="button" data-delay="3" title="3 Sekunden Zeit, um die Windows App nach vorne zu holen">mit 3 Sek. Verzögerung</button>
+          <button id="btn-clip" class="btn subtle" type="button" hidden>Aus Zwischenablage einfügen</button>
+        </div>
+        <p id="snip-hint" class="snip-hint" hidden>Angebotsbereich markieren – danach hier <kbd>STRG</kbd> + <kbd>V</kbd> drücken.</p>
       </div>
       <div class="status-line"><span id="status-dot" class="dot"></span><span id="status-text">Bereit zur Erfassung</span></div>
       <div id="start-msg" class="msg" role="alert" hidden></div>
@@ -146,6 +151,10 @@
           <li><kbd>Windows</kbd> + <kbd>Shift</kbd> + <kbd>S</kbd> drücken und den Angebotsbereich markieren.</li>
           <li>Hierher wechseln und <kbd>STRG</kbd> + <kbd>V</kbd> drücken.</li>
         </ol>
+        <div class="snip-row left">
+          <button class="btn accent" type="button" data-snip="0" value="">Screenshot erstellen</button>
+          <button class="btn subtle" type="button" data-snip="3" value="">mit 3 Sek. Verzögerung</button>
+        </div>
       </div>
       <div class="dlg-f"><button class="btn accent" value="close">Verstanden</button></div>
     </form>

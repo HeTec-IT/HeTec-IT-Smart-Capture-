@@ -52,6 +52,7 @@ personenbezogener Muster in Encoder **und** Decoder. Prüfsumme = Fehlererkennun
 |---|---|
 | HeTec-IT | Aufruf der Adresse im lokalen Edge/Chrome der Shop-PCs (z. B. `hetec-it.github.io` oder internes Hosting) |
 | HeTec-IT | Screenshots aus der Windows App heraus (Windows + Shift + S) auf den Shop-PCs erlaubt |
+| HeTec-IT | optional: Button „Screenshot erstellen“ – Edge darf `ms-screenclip:` öffnen (Richtlinie `AutoLaunchProtocolsFromOrigins` für die Smart-Capture-Adresse, sonst einmalige Nachfrage) |
 | HeTec-IT | optional: PWA-Installation; Richtlinien Zwischenablageverlauf/Snipping-Tool-Autospeichern (s. o.) |
 | HeTec-IT | Kamerazugriff für Pencil Selling auf den Tablets (bereits für Foto-Import nötig) |
 | HeTec / ggf. o2 | Freigabe des Verfahrens (Screenshot des Angebotsvorschlags, lokale Verarbeitung) vor produktivem Einsatz |
